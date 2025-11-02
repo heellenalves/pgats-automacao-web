@@ -1,0 +1,11 @@
+{
+  "name": "QA Tester",
+  "email": "hello@cypress.io",
+  "body": "Fixtures are a great way to mock data for responses to routes",
+  "subject": "Support",
+  "message": "Testing",
+  "username": "QA Tester",
+  "password": 123456,
+  "searchProduct": "top",
+  "subscribeEmail": "teste@gmail.com"
+}

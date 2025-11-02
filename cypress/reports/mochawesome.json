@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-11-01T02:27:08.516Z",
+    "end": "2025-11-01T02:28:28.135Z",
+    "duration": 79619,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "7e94eba7-35e5-46d2-85b3-67f7802688cb",
+      "title": "",
+      "fullFile": "cypress\\e2e\\automation-exercise.cy.js",
+      "file": "cypress\\e2e\\automation-exercise.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b0269105-9283-4e46-bc17-7ac325710a77",
+          "title": "Automation Exercise",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "15- Cadastro antes do check out",
+              "fullTitle": "Automation Exercise 15- Cadastro antes do check out",
+              "timedOut": null,
+              "duration": 79519,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const timestamp = new Date().getTime();\n//Ajustar aqui para validar que está na home e depois ir para o login\ncy.get('input[data-qa=\"signup-name\"]').type('QA Tester');\ncy.get('input[data-qa=\"signup-email\"]').type(`qa-testerh-${timestamp}@hotmail.com`);\ncy.contains('button', 'Signup').click();\ncy.get('input[type=radio]').check('Mrs');\ncy.get('input[data-qa=\"password\"]').type('123456', {\n  log: false\n});\ncy.get('select[data-qa=days]').select('20');\ncy.get('select[data-qa=months]').select('August');\ncy.get('select[data-qa=years]').select('1992');\ncy.get('input[type=\"checkbox\"]#newsletter').check();\ncy.get('input[type=\"checkbox\"]#optin').check();\ncy.get('input#first_name').type('Hellen');\ncy.get('input#last_name').type('Alves');\ncy.get('input#company').type('PGATS');\ncy.get('input#address1').type('Avenida Selenium, n 2004');\ncy.get('select#country').select('Canada');\ncy.get('input#state').type('California');\ncy.get('input#city').type('Los Angeles');\ncy.get('[data-qa=\"zipcode\"]').type('90001');\ncy.get('[data-qa=\"mobile_number\"]').type('111 222 333');\n//Act\ncy.get('[data-qa=\"create-account\"]').click();\n// Assert - Corrigir\n//cy.contains('ACCOUNT CREATED', { timeout: 100 }).should('be.visible')\n//cy.url().should('includes', 'account_created') \ncy.get('[data-qa=\"continue-button\"]').click();\ncy.get('i.fa-user').parent().should('have.text', ' Logged in as QA Tester');\ncy.get('a[href=\"/products\"]').click();\ncy.get('[data-product-id=\"1\"]').first().click();\ncy.get('p.text-center').contains('Your product has been added to cart.');\ncy.get('.modal-content a[href=\"/view_cart\"]').click();\ncy.get('.btn.btn-default.check_out').click();\ncy.contains('.heading', 'Address Details').should('be.visible');\ncy.contains('.heading', 'Review Your Order').should('be.visible');\ncy.get('textarea.form-control').type('Testando');\ncy.get('a[href=\"/payment\"]').click();\ncy.get('[data-qa=\"name-on-card\"]').type('QA Tester');\ncy.get('[data-qa=\"card-number\"]').type('4111111111111111');\ncy.get('[data-qa=\"cvc\"]').type('123');\ncy.get('[data-qa=\"expiry-month\"]').type('12');\ncy.get('[data-qa=\"expiry-year\"]').type('2026');\ncy.get('[data-qa=\"pay-button\"]').click();\ncy.get('a[href=\"/delete_account\"]').click();\ncy.contains('Account Deleted!').should('be.visible');\ncy.get('[data-qa=\"continue-button\"]').click();",
+              "err": {},
+              "uuid": "830119fe-4570-4ee0-8923-a21c1642277f",
+              "parentUUID": "b0269105-9283-4e46-bc17-7ac325710a77",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "830119fe-4570-4ee0-8923-a21c1642277f"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 79519,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.0"
+    }
+  }
+}
